@@ -19,6 +19,10 @@ target/
 *.iml
 *.ipr
 
+# Ignore IntelliJ IDEA project files
+.idea/
+*.iml
+
 ### NetBeans ###
 /nbproject/private/
 /nbbuild/
