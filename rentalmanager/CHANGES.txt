@@ -1,0 +1,29 @@
+Rental Manager - Backend Service & API Update Summary
+=====================================================
+Date: 2025-12-05
+
+Scope:
+- Added Expense and ExpenseType service interfaces plus @Service implementations to encapsulate CRUD logic, exposing reusable service calls for both entities.
+- Introduced REST controllers exposing `/api/expenses` and `/api/expense-types` endpoints for Postman testing on port 8090, covering all CRUD operations.
+- Configured Spring Boot to run on port 8090 and aligned Hibernate dialect to `MySQLDialect` for Hibernate 7 compatibility.
+- Prevented recursive JSON serialization between Expense and ExpenseType using Jackson annotations.
+- Ensured IntelliJ project files are ignored via `.gitignore` updates.
+
+APIs Implemented:
+- ExpenseType: `GET /api/expense-types`, `GET /api/expense-types/{id}`, `POST /api/expense-types`, `PUT /api/expense-types/{id}`, `DELETE /api/expense-types/{id}`.
+- Expense: `GET /api/expenses`, `GET /api/expenses/{id}`, `POST /api/expenses`, `PUT /api/expenses/{id}`, `DELETE /api/expenses/{id}`.
+
+Key Files:
+- src/main/java/com/rentalmanager/rentalmanager/service/ExpenseService.java
+- src/main/java/com/rentalmanager/rentalmanager/service/ExpenseTypeService.java
+- src/main/java/com/rentalmanager/rentalmanager/service/impl/ExpenseServiceImpl.java
+- src/main/java/com/rentalmanager/rentalmanager/service/impl/ExpenseTypeServiceImpl.java
+- src/main/java/com/rentalmanager/rentalmanager/controller/ExpenseController.java
+- src/main/java/com/rentalmanager/rentalmanager/controller/ExpenseTypeController.java
+- src/main/java/com/rentalmanager/rentalmanager/entity/Expense.java
+- src/main/java/com/rentalmanager/rentalmanager/entity/ExpenseType.java
+- src/main/resources/application.properties
+- .gitignore
+
+Testing Notes:
+- `mvnw -q test` executes successfully after the dialect and JSON recursion fixes (last run: 2025-12-05 13:16 EST).

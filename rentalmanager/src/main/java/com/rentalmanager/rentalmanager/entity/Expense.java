@@ -1,5 +1,6 @@
 package com.rentalmanager.rentalmanager.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -16,6 +17,7 @@ public class Expense {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "expense_type_id", nullable = false)
+    @JsonIgnoreProperties({"expenses"})
     private ExpenseType expenseType;
 
     @Column(name = "property_id", nullable = false)

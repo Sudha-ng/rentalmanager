@@ -1,5 +1,6 @@
 package com.rentalmanager.rentalmanager.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -27,6 +28,7 @@ public class ExpenseType {
     private LocalDateTime updatedAt;
 
     @OneToMany(mappedBy = "expenseType", cascade = CascadeType.ALL, orphanRemoval = false)
+    @JsonIgnore
     private List<Expense> expenses = new ArrayList<>();
 
     public ExpenseType() {
